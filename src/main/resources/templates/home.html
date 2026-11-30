@@ -6,6 +6,9 @@
 </head> <!-- ページの設定を終了する -->
 <body> <!-- ページ本文を開始する -->
     <h1>TaskApp</h1> <!-- トップページの見出しを表示する -->
-    <p>課題管理アプリケーションです．</p> <!-- 説明文を表示する -->
+    <form th:action="@{/hello}" method="post"> <!-- /helloへPOSTするフォームを開始する -->
+        <label>名前：<input type="text" name="name" required></label> <!-- 名前の入力欄を作る -->
+        <button type="submit">送信</button> <!-- フォームの送信ボタンを作る -->
+    </form> <!-- フォームを終了する -->
 </body> <!-- ページ本文を終了する -->
 </html> <!-- HTML文書を終了する -->
