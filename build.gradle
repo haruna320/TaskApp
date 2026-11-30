@@ -20,6 +20,8 @@ repositories { // ライブラリの取得先を設定する
 dependencies { // 使用するライブラリを定義する
     implementation 'org.springframework.boot:spring-boot-starter-webmvc' // Spring MVCを使用する
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf' // Thymeleafを使用する
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc' // JdbcTemplateでSQLを実行する
+    runtimeOnly 'com.mysql:mysql-connector-j' // MySQL用JDBCドライバを追加する
     developmentOnly 'org.springframework.boot:spring-boot-devtools' // 開発時の再起動を支援する
     testImplementation 'org.springframework.boot:spring-boot-starter-test' // テスト用のライブラリを使用する
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher' // JUnitテストを起動できるようにする
