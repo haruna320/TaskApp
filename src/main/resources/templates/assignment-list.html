@@ -6,6 +6,9 @@
 </head> <!-- ページ設定を終了する -->
 <body> <!-- ページ本文を開始する -->
     <h1>課題一覧</h1> <!-- 見出しを表示する -->
+    <form th:action="@{/logout}" method="post"> <!-- Spring Securityのログアウト用フォームを開始する -->
+        <button type="submit">ログアウト</button> <!-- ログアウトを実行する -->
+    </form> <!-- ログアウト用フォームを終了する -->
     <p><a th:href="@{/assignments/new}">新しい課題を登録する</a></p> <!-- 登録画面へのリンクを表示する -->
     <table border="1"> <!-- 表を開始する -->
         <tr><th>授業名</th><th>課題名</th><th>内容</th><th>締切</th><th>状態</th><th>操作</th></tr> <!-- 表の見出しを表示する -->

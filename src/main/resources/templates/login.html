@@ -1,0 +1,22 @@
+<!DOCTYPE html> <!-- HTML5文書であることを宣言する -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleafを利用する -->
+<head> <!-- ページ設定を開始する -->
+    <meta charset="UTF-8"> <!-- 文字コードを設定する -->
+    <title>ログイン</title> <!-- タブ名を設定する -->
+</head> <!-- ページ設定を終了する -->
+<body> <!-- ページ本文を開始する -->
+    <h1>ログイン</h1> <!-- 見出しを表示する -->
+    <p th:if="${param.error}">メールアドレスまたはパスワードが違います</p> <!-- 認証失敗時に表示する -->
+    <p th:if="${param.logout}">ログアウトしました</p> <!-- ログアウト後に表示する -->
+    <p th:if="${param.registered}">登録が完了しました</p> <!-- 登録完了後に表示する -->
+    <form th:action="@{/login}" method="post"> <!-- Spring Securityへログイン情報を送る -->
+        <p>メールアドレス</p> <!-- 入力欄の見出しを表示する -->
+        <input type="email" name="email" required autocomplete="username"> <!-- メールアドレスを入力する -->
+        <p>パスワード</p> <!-- 入力欄の見出しを表示する -->
+        <input type="password" name="password" required autocomplete="current-password"> <!-- パスワードを入力する -->
+        <p><button type="submit">ログイン</button></p> <!-- 認証要求を送信する -->
+    </form> <!-- フォームを終了する -->
+    <p><a th:href="@{/register}">新規ユーザ登録</a></p> <!-- 登録画面へのリンクを表示する -->
+    <p><a th:href="@{/}">トップページへ戻る</a></p> <!-- トップページへのリンクを表示する -->
+</body> <!-- ページ本文を終了する -->
+</html> <!-- HTML文書を終了する -->

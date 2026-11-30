@@ -1,0 +1,23 @@
+<!DOCTYPE html> <!-- HTML5文書であることを宣言する -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleafを利用する -->
+<head> <!-- ページ設定を開始する -->
+    <meta charset="UTF-8"> <!-- 文字コードを設定する -->
+    <title>ユーザ登録</title> <!-- タブ名を設定する -->
+</head> <!-- ページ設定を終了する -->
+<body> <!-- ページ本文を開始する -->
+    <h1>ユーザ登録</h1> <!-- 見出しを表示する -->
+    <p th:if="${error}" th:text="${error}"></p> <!-- 入力エラーを表示する -->
+    <form th:action="@{/register}" method="post"> <!-- ユーザ登録用フォームを開始する -->
+        <p>ユーザ名</p> <!-- 入力欄の見出しを表示する -->
+        <input type="text" name="name" maxlength="100" required> <!-- ユーザ名を入力する -->
+        <p>メールアドレス</p> <!-- 入力欄の見出しを表示する -->
+        <input type="email" name="email" maxlength="255" required> <!-- メールアドレスを入力する -->
+        <p>パスワード</p> <!-- 入力欄の見出しを表示する -->
+        <input type="password" name="password" minlength="8" required autocomplete="new-password"> <!-- パスワードを入力する -->
+        <p>パスワード（確認）</p> <!-- 入力欄の見出しを表示する -->
+        <input type="password" name="confirmPassword" required autocomplete="new-password"> <!-- 同じパスワードをもう一度入力する -->
+        <p><button type="submit">登録</button></p> <!-- 登録処理を送信する -->
+    </form> <!-- フォームを終了する -->
+    <p><a th:href="@{/login}">ログイン画面に戻る</a></p> <!-- ログイン画面へのリンクを表示する -->
+</body> <!-- ページ本文を終了する -->
+</html> <!-- HTML文書を終了する -->
