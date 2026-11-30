@@ -1,0 +1,25 @@
+<!DOCTYPE html> <!-- HTML5文書であることを宣言する -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleafを利用する -->
+<head> <!-- ページ設定を開始する -->
+    <meta charset="UTF-8"> <!-- 文字コードを指定する -->
+    <title>ユーザ情報変更</title> <!-- タブ名を設定する -->
+</head> <!-- ページ設定を終了する -->
+<body> <!-- ページ本文を開始する -->
+    <h1>ユーザ情報の変更</h1> <!-- 見出しを表示する -->
+    <p th:if="${error}" th:text="${error}"></p> <!-- 入力エラーを表示する -->
+    <form th:action="@{/profile}" method="post"> <!-- 登録情報をPOSTで変更する -->
+        <p>ユーザ名</p> <!-- 名前の見出しを表示する -->
+        <input type="text" name="name" th:value="${user.name}" maxlength="100" required> <!-- 現在の名前を初期値にする -->
+        <p>メールアドレス</p> <!-- メールアドレスの見出しを表示する -->
+        <input type="email" name="email" th:value="${user.email}" maxlength="255" required> <!-- 現在のメールアドレスを初期値にする -->
+        <p>現在のパスワード（必須）</p> <!-- 本人確認欄の見出しを表示する -->
+        <input type="password" name="currentPassword" required autocomplete="current-password"> <!-- 現在のパスワードを受け取る -->
+        <p>新しいパスワード（変更する場合のみ）</p> <!-- 新しいパスワードの見出しを表示する -->
+        <input type="password" name="newPassword" autocomplete="new-password"> <!-- 新しいパスワードを入力する -->
+        <p>新しいパスワード（確認）</p> <!-- 確認欄の見出しを表示する -->
+        <input type="password" name="confirmPassword" autocomplete="new-password"> <!-- 同じ新しいパスワードを入力する -->
+        <p><button type="submit">変更内容を保存</button></p> <!-- 変更を送信する -->
+    </form> <!-- 変更フォームを終了する -->
+    <p><a th:href="@{/assignments}">課題一覧に戻る</a></p> <!-- 課題一覧へのリンクを表示する -->
+</body> <!-- ページ本文を終了する -->
+</html> <!-- HTML文書を終了する -->

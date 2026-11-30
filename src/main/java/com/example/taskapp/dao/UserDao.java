@@ -25,4 +25,8 @@ public class UserDao { // ユーザ用DAOを定義する
         String sql = "INSERT INTO users (name,email,password) VALUES (?,?,?)"; // 登録SQLを定義する
         return jdbcTemplate.update(sql, name, email, password); // パラメータを設定して登録する
     } // addUserを終了する
+    public int updateUser(int id, String name, String email, String password) { // 指定ユーザの登録情報を変更する
+        String sql = "UPDATE users SET name = ?, email = ?, password = ? WHERE id = ?"; // IDで更新対象を絞る
+        return jdbcTemplate.update(sql, name, email, password, id); // 更新して件数を返す
+    } // updateUserメソッドを終了する
 } // UserDaoクラスを終了する
