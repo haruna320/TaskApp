@@ -1,24 +1,36 @@
-<!DOCTYPE html> <!-- HTML5の文書であることを宣言する -->
-<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleafを使用する -->
+<!DOCTYPE html> <!-- HTML5文書であることを宣言する -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleafを利用する -->
 <head> <!-- ページ設定を開始する -->
     <meta charset="UTF-8"> <!-- 文字コードを設定する -->
     <title>課題一覧</title> <!-- タブ名を設定する -->
 </head> <!-- ページ設定を終了する -->
 <body> <!-- ページ本文を開始する -->
     <h1>課題一覧</h1> <!-- 見出しを表示する -->
-    <table border="1"> <!-- 一覧表を開始する -->
-        <tr><th>授業名</th><th>課題名</th><th>内容</th><th>締切</th><th>状態</th></tr> <!-- 表の見出しを表示する -->
-        <tr th:each="task : ${assignmentList}"> <!-- 課題の件数だけ表の行を繰り返す -->
+    <p><a th:href="@{/assignments/new}">新しい課題を登録する</a></p> <!-- 登録画面へのリンクを表示する -->
+    <table border="1"> <!-- 表を開始する -->
+        <tr><th>授業名</th><th>課題名</th><th>内容</th><th>締切</th><th>状態</th><th>操作</th></tr> <!-- 表の見出しを表示する -->
+        <tr th:each="task : ${assignmentList}"> <!-- 課題1件ごとの行を作成する -->
             <td th:text="${task.courseName}">授業名</td> <!-- 授業名を表示する -->
             <td th:text="${task.title}">課題名</td> <!-- 課題名を表示する -->
             <td th:text="${task.description}">内容</td> <!-- 内容を表示する -->
-            <td th:text="${#temporals.format(task.deadline, 'yyyy/MM/dd HH:mm')}">締切</td> <!-- 締切を整形して表示する -->
-            <td> <!-- 状態表示セルを開始する -->
-                <span th:if="${task.submitted}">提出済</span> <!-- 提出済の場合に表示する -->
-                <span th:unless="${task.submitted}">未提出</span> <!-- 未提出の場合に表示する -->
+            <td th:text="${#temporals.format(task.deadline, 'yyyy/MM/dd HH:mm')}">締切</td> <!-- 締切を整形する -->
+            <td> <!-- 状態を表示するセルを開始する -->
+                <span th:if="${task.submitted}">提出済</span> <!-- 提出済のとき表示する -->
+                <span th:unless="${task.submitted}">未提出</span> <!-- 未提出のとき表示する -->
             </td> <!-- 状態表示セルを終了する -->
-        </tr> <!-- 課題1件分の行を終了する -->
+            <td> <!-- 操作用のセルを開始する -->
+                <form th:action="@{/assignments/status}" method="post"> <!-- 提出状態変更用フォームを開始する -->
+                    <input type="hidden" name="id" th:value="${task.id}"> <!-- 課題IDを送信する -->
+                    <input type="hidden" name="submitted" th:value="${!task.submitted}"> <!-- 状態を反転して送信する -->
+                    <button type="submit" th:text="${task.submitted} ? '未提出に戻す' : '提出済にする'">変更</button> <!-- 状態に応じてボタン名を変える -->
+                </form> <!-- 状態変更フォームを終了する -->
+                <form th:action="@{/assignments/delete}" method="post" onsubmit="return confirm('この課題を削除しますか？');"> <!-- 削除確認付きフォームを開始する -->
+                    <input type="hidden" name="id" th:value="${task.id}"> <!-- 削除対象のIDを送信する -->
+                    <button type="submit">削除</button> <!-- 削除ボタンを表示する -->
+                </form> <!-- 削除フォームを終了する -->
+            </td> <!-- 操作用セルを終了する -->
+        </tr> <!-- 課題の行を終了する -->
     </table> <!-- 表を終了する -->
-    <p><a th:href="@{/}">トップページに戻る</a></p> <!-- 戻るリンクを表示する -->
+    <p><a th:href="@{/}">トップページに戻る</a></p> <!-- トップページへのリンクを表示する -->
 </body> <!-- ページ本文を終了する -->
 </html> <!-- HTML文書を終了する -->

@@ -1,0 +1,22 @@
+<!DOCTYPE html> <!-- HTML5文書であることを宣言する -->
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"> <!-- Thymeleafを利用する -->
+<head> <!-- ページ設定を開始する -->
+    <meta charset="UTF-8"> <!-- 文字コードを設定する -->
+    <title>課題登録</title> <!-- タブ名を設定する -->
+</head> <!-- ページ設定を終了する -->
+<body> <!-- ページ本文を開始する -->
+    <h1>課題登録</h1> <!-- 見出しを表示する -->
+    <form th:action="@{/assignments}" method="post"> <!-- 課題をPOSTで登録するフォームを開始する -->
+        <p>授業名</p> <!-- 授業名の見出しを表示する -->
+        <input type="text" name="courseName" required maxlength="100"> <!-- 授業名を入力する -->
+        <p>課題名</p> <!-- 課題名の見出しを表示する -->
+        <input type="text" name="title" required maxlength="200"> <!-- 課題名を入力する -->
+        <p>課題内容</p> <!-- 課題内容の見出しを表示する -->
+        <textarea name="description"></textarea> <!-- 課題内容を入力する -->
+        <p>締切日時</p> <!-- 締切の見出しを表示する -->
+        <input type="datetime-local" name="deadline" required> <!-- 締切日時を入力する -->
+        <p><button type="submit">登録</button></p> <!-- 登録ボタンを表示する -->
+    </form> <!-- 登録フォームを終了する -->
+    <p><a th:href="@{/assignments}">一覧に戻る</a></p> <!-- 一覧へのリンクを表示する -->
+</body> <!-- ページ本文を終了する -->
+</html> <!-- HTML文書を終了する -->

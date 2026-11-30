@@ -1,4 +1,5 @@
 package com.example.taskapp.dao; // DAO用パッケージを指定する
+import java.time.LocalDateTime; // 締切日時を扱うクラスを読み込む
 import java.util.List; // List型を読み込む
 
 import org.springframework.jdbc.core.JdbcTemplate; // SQL実行用クラスを読み込む
@@ -24,4 +25,16 @@ public class AssignmentDao { // 課題用DAOを定義する
             ); // 課題オブジェクトの生成を終了する
         }); // queryメソッドの呼び出しを終了する
     } // getAssignmentsメソッドを終了する
+    public int addAssignment(String courseName, String title, String description, LocalDateTime deadline) { // 新しい課題を登録する
+        String sql = "INSERT INTO assignments (course_name,title,description,deadline,submitted) VALUES (?,?,?,?,FALSE)"; // 登録用SQLを定義する
+        return jdbcTemplate.update(sql, courseName, title, description, deadline); // SQLの?に値を設定してINSERTを実行する
+    } // addAssignmentメソッドを終了する
+    public int updateStatus(int id, boolean submitted) { // 課題の提出状態を変更する
+        String sql = "UPDATE assignments SET submitted = ? WHERE id = ?"; // IDを指定した更新SQLを定義する
+        return jdbcTemplate.update(sql, submitted, id); // 状態を更新して件数を返す
+    } // updateStatusメソッドを終了する
+    public int deleteAssignment(int id) { // 課題を削除するメソッドを定義する
+        String sql = "DELETE FROM assignments WHERE id = ?"; // IDを指定して削除するSQLを定義する
+        return jdbcTemplate.update(sql, id); // 課題を削除して件数を返す
+    } // deleteAssignmentメソッドを終了する
 } // AssignmentDaoクラスを終了する
